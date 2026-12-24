@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salary Calculator</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;padding:20px}
+.box{background:white;max-width:400px;margin:auto;padding:20px;border-radius:12px}
+label{display:block;margin-top:12px}
+input,select{width:100%;padding:10px;margin-top:5px;box-sizing:border-box}
+button{width:100%;padding:12px;margin-top:18px;background:#1a7f37;color:white;border:0;border-radius:8px;font-size:16px}
+#result{margin-top:18px;font-size:18px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Salary Calculator</h2>
+<label>Basic salary</label>
+<input id="basic" type="number" value="2000">
+<label>Duty hours per day</label>
+<input id="duty" type="number" value="8">
+<label>Overtime hours this month</label>
+<input id="otHours" type="number" value="20">
+<label>Overtime rate</label>
+<select id="rate">
+<option value="1.25">1.25</option>
+<option value="1.5" selected>1.5</option>
+<option value="2">2</option>
+</select>
+<label>Allowance</label>
+<input id="allowance" type="number" value="300">
+<label>Deduction</label>
+<input id="deduction" type="number" value="100">
+<button onclick="calc()">Calculate</button>
+<div id="result"></div>
+</div>
+<script>
+function calc(){
+  let basic = Number(document.getElementById("basic").value);
+  let duty = Number(document.getElementById("duty").value);
+  let otHours = Number(document.getElementById("otHours").value);
+  let rate = Number(document.getElementById("rate").value);
+  let allowance = Number(document.getElementById("allowance").value);
+  let deduction = Number(document.getElementById("deduction").value);
+  let hourly = basic / 30 / duty;
+  let otPay = hourly * rate * otHours;
+  let total = basic + allowance + otPay - deduction;
+  document.getElementById("result").innerHTML =
+    "Per hour: " + hourly.toFixed(2) + "<br>" +
+    "Overtime pay: " + otPay.toFixed(2) + "<br>" +
+    "<b>Total salary: " + total.toFixed(2) + "</b>";
+}
+</script>
+</body>
+</html>
