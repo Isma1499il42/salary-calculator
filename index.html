@@ -17,6 +17,8 @@ button{width:100%;padding:12px;margin-top:18px;background:#1a7f37;color:white;bo
 <h2>Salary Calculator</h2>
 <label>Basic salary</label>
 <input id="basic" type="number" value="2000">
+<label>Absent days</label>
+<input id="absent" type="number" value="0">
 <label>Duty hours per day</label>
 <input id="duty" type="number" value="8">
 <label>Overtime hours this month</label>
@@ -32,11 +34,14 @@ button{width:100%;padding:12px;margin-top:18px;background:#1a7f37;color:white;bo
 <label>Deduction</label>
 <input id="deduction" type="number" value="100">
 <button onclick="calc()">Calculate</button>
+<button onclick="shareWhatsApp()">Send to WhatsApp</button>
 <div id="result"></div>
 </div>
 <script>
+let lastResult = ""'
 function calc(){
   let basic = Number(document.getElementById("basic").value);
+  let absent = Number(document.getElementById("absent").value;
   let duty = Number(document.getElementById("duty").value);
   let otHours = Number(document.getElementById("otHours").value);
   let rate = Number(document.getElementById("rate").value);
@@ -44,12 +49,18 @@ function calc(){
   let deduction = Number(document.getElementById("deduction").value);
   let hourly = basic / 30 / duty;
   let otPay = hourly * rate * otHours;
-  let total = basic + allowance + otPay - deduction;
+  let absentCut = basic / 30 * absent;
+  let total = basic + allowance + otPay - deduction - absentCut;
   document.getElementById("result").innerHTML =
     "Per hour: " + hourly.toFixed(2) + "<br>" +
     "Overtime pay: " + otPay.toFixed(2) + "<br>" +
+    "Absent deduction: " + absentCut.tofixed(2) + "<br>" +
     "<b>Total salary: " + total.toFixed(2) + "</b>";
+  lastResult = "Total salary: " + total.toFixed(2);
 }
+  function shareWhatsApp(){
+  window.open("https://wa.me/?text=" + encodeURIComponent(lastResult));
+  }
 </script>
 </body>
 </html>
