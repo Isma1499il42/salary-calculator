@@ -59,7 +59,7 @@ function calc(){
   lastResult = "Total salary: " + total.toFixed(2);
 }
   function shareWhatsApp(){
-  window.open("https://wa.me/?text=" + encodeURIComponent(lastResult));
+  location.here = "https://api.whatsapp.com/send?text=" + encodeURICcomponent(lastResult);
   }
 </script>
 </body>
