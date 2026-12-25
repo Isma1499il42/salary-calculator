@@ -15,18 +15,26 @@ button{width:100%;padding:14px;margin-top:14px;background:#16a34a;color:#fff;bor
 #wa{background:#25d366}#saveBtn{background:#2563eb}#cancelBtn{background:#dc2626}
 #searchBtn{background:#7c3aed}#printBtn{background:#111827}#pdfBtn{background:#ea580c}
 #allBtn{background:#0891b2}#printAllBtn{background:#374151}
+.del{background:#dc2626;color:#fff;border:0;border-radius:6px;padding:6px 4px;font-size:11px;width:100%;margin:0;cursor:pointer}
 #result{margin-top:16px;background:#ecfdf5;padding:15px;border-radius:8px;line-height:1.8;display:none;white-space:pre-line}
-.record{border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:10px;line-height:1.6;cursor:pointer}
+.record{border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:10px;line-height:1.6}
 .record b{color:#16a34a}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-th,td{border:1px solid #ccc;padding:8px;text-align:left}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;table-layout:fixed}
+th,td{border:1px solid #ccc;padding:6px 4px;text-align:left;word-wrap:break-word;overflow-wrap:break-word}
 th{background:#16a34a;color:#fff}
+th:nth-child(1),td:nth-child(1){width:7%}
+th:nth-child(2),td:nth-child(2){width:21%}
+th:nth-child(3),td:nth-child(3){width:25%}
+th:nth-child(4),td:nth-child(4){width:16%}
+th:nth-child(5),td:nth-child(5){width:19%}
+th:nth-child(6),td:nth-child(6){width:12%}
 #printArea{display:none}
 @media print{
 body{background:#fff;padding:0}
 .box{display:none}
 #printArea{display:block;font-family:Arial,sans-serif;padding:20px;white-space:pre-line;line-height:1.8}
-#printArea table{white-space:normal}
+#printArea table{white-space:normal;font-size:13px}
+#printArea .del{display:none}
 }
 </style>
 </head>
@@ -138,13 +146,18 @@ msg='Salary Slip\nName: '+v('name')+'\nMobile: '+v('mobile')+
 '\nTotal Salary: '+total.toFixed(2)+' '+cur;
 let r=document.getElementById('result');
 r.style.display='block';r.textContent=msg;
-return {name:v('name'),mobile:v('mobile'),month:v('month'),year:v('year'),date:v('date'),time:v('time'),currency:cur,basic:basic,total:total.toFixed(2),msg:msg};
+return {id:Date.now(),name:v('name'),mobile:v('mobile'),month:v('month'),year:v('year'),date:v('date'),time:v('time'),currency:cur,basic:basic,total:total.toFixed(2),msg:msg};
 }
 function getAll(){return JSON.parse(localStorage.getItem('salaryRecords')||'[]')}
+function setAll(all){localStorage.setItem('salaryRecords',JSON.stringify(all))}
 function saveRecord(){
-let all=getAll();all.unshift(calc());
-localStorage.setItem('salaryRecords',JSON.stringify(all));
+let all=getAll();all.unshift(calc());setAll(all);
 alert('Saved successfully');showAll();
+}
+function deleteRecord(id){
+if(!confirm('Delete this record?'))return;
+setAll(getAll().filter(r=>r.id!==id));
+showAll();
 }
 function sendWA(){
 calc();let num=v('mobile').replace(/[^0-9]/g,'');
@@ -161,19 +174,19 @@ function cancelForm(){
 document.getElementById('days').value=30;document.getElementById('duty').value=8;
 document.getElementById('result').style.display='none';msg='';window.scrollTo(0,0);
 }
-function listHTML(all){
+function listHTML(all,forPrint){
 if(!all.length)return '<p>No saved record found.</p>';
 let sums={},rows='';
 all.forEach(function(r,i){
 sums[r.currency]=(sums[r.currency]||0)+(+r.total);
-rows+='<tr><td>'+(i+1)+'</td><td>'+r.name+'</td><td>'+r.mobile+'</td><td>'+r.month+' '+r.year+'</td><td>'+r.total+' '+r.currency+'</td></tr>';
+rows+='<tr><td>'+(i+1)+'</td><td>'+r.name+'</td><td>'+r.mobile+'</td><td>'+r.month+' '+r.year+'</td><td>'+r.total+' '+r.currency+'</td>'+(forPrint?'':'<td><button class="del" onclick="deleteRecord('+r.id+')">Delete</button></td>')+'</tr>';
 });
 let totalText=Object.keys(sums).map(c=>'Grand Total: '+sums[c].toFixed(2)+' '+c).join('<br>');
-return '<h3>All Salary List ('+all.length+' persons)</h3><table><tr><th>No</th><th>Name</th><th>Mobile</th><th>Month</th><th>Total Salary</th></tr>'+rows+'</table><p><b>'+totalText+'</b></p>';
+return '<h3>All Salary List ('+all.length+' persons)</h3><table><tr><th>No</th><th>Name</th><th>Mobile</th><th>Month</th><th>Total Salary</th>'+(forPrint?'':'<th>Action</th>')+'</tr>'+rows+'</table><p><b>'+totalText+'</b></p>';
 }
-function showAll(){document.getElementById('list').innerHTML=listHTML(getAll())}
+function showAll(){document.getElementById('list').innerHTML=listHTML(getAll(),false)}
 function printAll(){
-document.getElementById('printArea').innerHTML=listHTML(getAll());
+document.getElementById('printArea').innerHTML=listHTML(getAll(),true);
 window.print();
 }
 function searchRecords(){
@@ -183,6 +196,9 @@ let list=document.getElementById('list');list.innerHTML=found.length?'':'<p>No s
 found.forEach(function(r){
 let d=document.createElement('div');d.className='record';
 d.innerHTML='<b>'+r.name+'</b> - '+r.mobile+'<br>'+r.month+' '+r.year+' | '+r.date+' '+r.time+'<br>Total: <b>'+r.total+' '+r.currency+'</b><br><small>Tap to see full slip</small>';
+let b=document.createElement('button');b.className='del';b.textContent='Delete';b.style.marginTop='10px';b.style.padding='10px';
+b.onclick=function(e){e.stopPropagation();deleteRecord(r.id)};
+d.appendChild(b);
 d.onclick=function(){let x=document.getElementById('result');x.style.display='block';x.textContent=r.msg;msg=r.msg;window.scrollTo(0,0)};
 list.appendChild(d);
 });
