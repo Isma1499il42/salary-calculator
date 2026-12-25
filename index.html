@@ -5,44 +5,173 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Salary Calculator</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f2f4f7;margin:0;padding:20px}
-.box{max-width:450px;margin:auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 10px #0002}
+body{font-family:Arial,sans-serif;background:#f2f4f7;margin:0;padding:15px}
+.box{max-width:480px;margin:auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 10px #0002}
 h2{text-align:center}
-label{display:block;margin-top:14px;font-weight:bold}
-input{width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
-button{width:100%;padding:14px;margin-top:20px;background:#16a34a;color:#fff;border:0;border-radius:8px;font-size:17px;cursor:pointer}
-#result{margin-top:18px;background:#ecfdf5;padding:15px;border-radius:8px;font-size:17px;line-height:1.7}
+label{display:block;margin-top:13px;font-weight:bold}
+input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px;background:#fff}
+.row{display:flex;gap:10px}.row div{flex:1}
+button{width:100%;padding:14px;margin-top:14px;background:#16a34a;color:#fff;border:0;border-radius:8px;font-size:16px;cursor:pointer}
+#wa{background:#25d366}
+#saveBtn{background:#2563eb}
+#cancelBtn{background:#dc2626}
+#searchBtn{background:#7c3aed}
+#result{margin-top:16px;background:#ecfdf5;padding:15px;border-radius:8px;line-height:1.8;display:none;white-space:pre-line}
+.record{border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:10px;line-height:1.6;cursor:pointer}
+.record b{color:#16a34a}
 </style>
 </head>
 <body>
 <div class="box">
 <h2>Salary Calculator</h2>
-<label>Basic Salary (AED)</label>
-<input type="number" id="basic" placeholder="Example: 1500">
+
+<label>Employee Name</label>
+<input id="name" placeholder="Example: Ismail Hossain">
+<label>Mobile Number (with country code)</label>
+<input id="mobile" placeholder="Example: 9715XXXXXXXX">
+<div class="row">
+<div><label>Salary Month</label>
+<select id="month">
+<option>January</option><option>February</option><option>March</option><option>April</option>
+<option>May</option><option>June</option><option>July</option><option>August</option>
+<option>September</option><option>October</option><option>November</option><option>December</option>
+</select></div>
+<div><label>Salary Year</label><input type="number" id="year"></div>
+</div>
+<div class="row">
+<div><label>Date</label><input type="date" id="date"></div>
+<div><label>Time</label><input type="time" id="time"></div>
+</div>
+<label>Currency</label>
+<select id="currency">
+<option value="AED">AED - UAE Dirham</option><option value="BDT">BDT - Bangladeshi Taka</option>
+<option value="USD">USD - US Dollar</option><option value="EUR">EUR - Euro</option>
+<option value="GBP">GBP - British Pound</option><option value="SAR">SAR - Saudi Riyal</option>
+<option value="QAR">QAR - Qatari Riyal</option><option value="KWD">KWD - Kuwaiti Dinar</option>
+<option value="OMR">OMR - Omani Rial</option><option value="BHD">BHD - Bahraini Dinar</option>
+<option value="INR">INR - Indian Rupee</option><option value="PKR">PKR - Pakistani Rupee</option>
+<option value="NPR">NPR - Nepali Rupee</option><option value="LKR">LKR - Sri Lankan Rupee</option>
+<option value="MYR">MYR - Malaysian Ringgit</option><option value="SGD">SGD - Singapore Dollar</option>
+<option value="AUD">AUD - Australian Dollar</option><option value="CAD">CAD - Canadian Dollar</option>
+<option value="JPY">JPY - Japanese Yen</option><option value="CNY">CNY - Chinese Yuan</option>
+<option value="KRW">KRW - South Korean Won</option><option value="PHP">PHP - Philippine Peso</option>
+<option value="IDR">IDR - Indonesian Rupiah</option><option value="THB">THB - Thai Baht</option>
+<option value="VND">VND - Vietnamese Dong</option><option value="MMK">MMK - Myanmar Kyat</option>
+<option value="EGP">EGP - Egyptian Pound</option><option value="TRY">TRY - Turkish Lira</option>
+<option value="ZAR">ZAR - South African Rand</option><option value="NGN">NGN - Nigerian Naira</option>
+<option value="KES">KES - Kenyan Shilling</option><option value="CHF">CHF - Swiss Franc</option>
+<option value="SEK">SEK - Swedish Krona</option><option value="NOK">NOK - Norwegian Krone</option>
+<option value="DKK">DKK - Danish Krone</option><option value="PLN">PLN - Polish Zloty</option>
+<option value="RUB">RUB - Russian Ruble</option><option value="UAH">UAH - Ukrainian Hryvnia</option>
+<option value="BRL">BRL - Brazilian Real</option><option value="MXN">MXN - Mexican Peso</option>
+<option value="ARS">ARS - Argentine Peso</option><option value="NZD">NZD - New Zealand Dollar</option>
+<option value="HKD">HKD - Hong Kong Dollar</option><option value="TWD">TWD - Taiwan Dollar</option>
+<option value="IQD">IQD - Iraqi Dinar</option><option value="JOD">JOD - Jordanian Dinar</option>
+<option value="LBP">LBP - Lebanese Pound</option><option value="AFN">AFN - Afghan Afghani</option>
+<option value="MVR">MVR - Maldivian Rufiyaa</option><option value="BTN">BTN - Bhutanese Ngultrum</option>
+</select>
+
+<label>Basic Salary</label>
+<input type="number" id="basic" placeholder="Example: 2000">
+<div class="row">
+<div><label>Working Days</label><input type="number" id="days" value="30"></div>
+<div><label>Duty Hours / Day</label><input type="number" id="duty" value="8"></div>
+</div>
 <label>Overtime Hours</label>
 <input type="number" id="hours" placeholder="Example: 20">
-<label>Overtime Rate Per Hour (AED)</label>
-<input type="number" id="rate" placeholder="Example: 10">
-<label>Other Allowance (AED)</label>
-<input type="number" id="allowance" placeholder="Example: 200">
-<label>Deduction (AED)</label>
-<input type="number" id="deduction" placeholder="Example: 0">
-<button onclick="calc()">Calculate</button>
-<div id="result">Result will appear here</div>
+<label>Overtime Rate</label>
+<select id="rate"><option value="1.25">1.25x</option><option value="1.5" selected>1.5x</option><option value="2">2x</option></select>
+<label>Other Allowance</label>
+<input type="number" id="allowance" placeholder="Example: 300">
+<div class="row">
+<div><label>Absent Days</label><input type="number" id="absent" placeholder="0"></div>
+<div><label>Deduction</label><input type="number" id="deduction" placeholder="Example: 100"></div>
 </div>
+
+<button onclick="calc()">Calculate</button>
+<div id="result"></div>
+<button id="saveBtn" onclick="saveRecord()">Save</button>
+<button id="wa" onclick="sendWA()">Send to WhatsApp Number</button>
+<button id="cancelBtn" onclick="cancelForm()">Cancel / New Entry</button>
+
+<label>Search by Name or Mobile</label>
+<input id="search" placeholder="Type name or mobile number">
+<button id="searchBtn" onclick="searchRecords()">Search</button>
+<div id="list"></div>
+</div>
+
 <script>
+let msg='',lastRecord=null;
+let now=new Date();
+document.getElementById('year').value=now.getFullYear();
+document.getElementById('month').selectedIndex=now.getMonth();
+document.getElementById('date').value=now.toISOString().slice(0,10);
+document.getElementById('time').value=now.toTimeString().slice(0,5);
+
+function v(id){return document.getElementById(id).value}
+function n(id){return +v(id)||0}
+
 function calc(){
-let basic=+document.getElementById('basic').value||0;
-let hours=+document.getElementById('hours').value||0;
-let rate=+document.getElementById('rate').value||0;
-let allowance=+document.getElementById('allowance').value||0;
-let deduction=+document.getElementById('deduction').value||0;
-let overtime=hours*rate;
-let total=basic+overtime+allowance-deduction;
-document.getElementById('result').innerHTML=
-'Overtime: '+overtime.toFixed(2)+' AED<br>'+
-'<b>Total Salary: '+total.toFixed(2)+' AED</b>';
+let cur=v('currency'),basic=n('basic'),days=n('days')||30,duty=n('duty')||8;
+let hours=n('hours'),rate=+v('rate'),allowance=n('allowance');
+let absent=n('absent'),deduction=n('deduction');
+let perHour=basic/(days*duty),overtime=hours*perHour*rate;
+let absentCut=(basic/days)*absent;
+let total=basic+overtime+allowance-absentCut-deduction;
+msg='Salary Slip\nName: '+v('name')+'\nMobile: '+v('mobile')+
+'\nSalary For: '+v('month')+' '+v('year')+
+'\nDate: '+v('date')+'  Time: '+v('time')+
+'\nCurrency: '+cur+
+'\nBasic Salary: '+basic.toFixed(2)+' '+cur+
+'\nPer Hour: '+perHour.toFixed(2)+' '+cur+
+'\nOvertime ('+hours+'h x '+rate+'): '+overtime.toFixed(2)+' '+cur+
+'\nAllowance: '+allowance.toFixed(2)+' '+cur+
+'\nAbsent Deduction ('+absent+' days): '+absentCut.toFixed(2)+' '+cur+
+'\nDeduction: '+deduction.toFixed(2)+' '+cur+
+'\nTotal Salary: '+total.toFixed(2)+' '+cur;
+let r=document.getElementById('result');
+r.style.display='block';r.textContent=msg;
+lastRecord={name:v('name'),mobile:v('mobile'),month:v('month'),year:v('year'),date:v('date'),time:v('time'),currency:cur,basic:basic,days:days,duty:duty,hours:hours,rate:rate,allowance:allowance,absent:absent,deduction:deduction,total:total.toFixed(2),msg:msg};
+return lastRecord;
 }
+function saveRecord(){
+let rec=calc();
+let all=JSON.parse(localStorage.getItem('salaryRecords')||'[]');
+all.unshift(rec);
+localStorage.setItem('salaryRecords',JSON.stringify(all));
+alert('Saved successfully');
+showRecords(all);
+}
+function sendWA(){
+calc();
+let num=v('mobile').replace(/[^0-9]/g,'');
+if(!num){alert('Enter mobile number with country code');return}
+window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+}
+function cancelForm(){
+['name','mobile','basic','hours','allowance','absent','deduction','search'].forEach(id=>document.getElementById(id).value='');
+document.getElementById('days').value=30;
+document.getElementById('duty').value=8;
+document.getElementById('result').style.display='none';
+msg='';lastRecord=null;
+window.scrollTo(0,0);
+}
+function showRecords(all){
+let list=document.getElementById('list');
+list.innerHTML=all.length?'':'<p>No saved record found.</p>';
+all.forEach(function(r){
+let d=document.createElement('div');d.className='record';
+d.innerHTML='<b>'+r.name+'</b> - '+r.mobile+'<br>'+r.month+' '+r.year+' | '+r.date+' '+r.time+'<br>Total: <b>'+r.total+' '+r.currency+'</b><br><small>Tap to see full slip</small>';
+d.onclick=function(){let x=document.getElementById('result');x.style.display='block';x.textContent=r.msg;msg=r.msg;window.scrollTo(0,0)};
+list.appendChild(d);
+});
+}
+function searchRecords(){
+let q=v('search').toLowerCase();
+let all=JSON.parse(localStorage.getItem('salaryRecords')||'[]');
+showRecords(all.filter(r=>(r.name+' '+r.mobile+' '+r.month+' '+r.year).toLowerCase().includes(q)));
+}
+showRecords(JSON.parse(localStorage.getItem('salaryRecords')||'[]'));
 </script>
 </body>
 </html>
