@@ -54,12 +54,12 @@ function calc(){
   document.getElementById("result").innerHTML =
     "Per hour: " + hourly.toFixed(2) + "<br>" +
     "Overtime pay: " + otPay.toFixed(2) + "<br>" +
-    "Absent deduction: " + absentCut.tofixed(2) + "<br>" +
+    "Absent deduction: " + absentCut.toFixed(2) + "<br>" +
     "<b>Total salary: " + total.toFixed(2) + "</b>";
   lastResult = "Total salary: " + total.toFixed(2);
 }
   function shareWhatsApp(){
-  location.here = "https://api.whatsapp.com/send?text=" + encodeURICcomponent(lastResult);
+  location.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(lastResult);
   }
 </script>
 </body>
